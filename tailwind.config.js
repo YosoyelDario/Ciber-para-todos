@@ -2,7 +2,7 @@
 const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
-  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  content: ["./index.html", "./acceso.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
@@ -14,7 +14,7 @@ export default {
         line: v("line"), // Hairline
         cta: v("cta"),
         "cta-fg": v("cta-fg"),
-        violet: "#6b62f2", // Dusk Violet: solo en degradados / brillos
+        violet: v("pucv-gold"), // Acento institucional para los usos existentes.
       },
       fontFamily: {
         dm: ["'DM Sans'", "ui-sans-serif", "system-ui", "sans-serif"],

@@ -42,32 +42,52 @@
   }
 }
 
-/* Tema oscuro (por defecto, según DESIGN.md) */
+/* Paleta tomada de los logos institucionales proporcionados. */
 :root {
-  --canvas: 10 10 10;
-  --surface: 22 22 22;
-  --glass: 212 212 212;
-  --fg: 237 237 237;
-  --fg2: 194 194 194;
-  --line: 229 229 229;
-  --cta: 255 255 255;
-  --cta-fg: 22 22 22;
-  --marker: 255 255 255;
+  --pucv-blue: 35 88 142;
+  --pucv-red: 172 80 82;
+  --pucv-gold: 178 145 111;
+  --canvas: 11 22 37;
+  --surface: 18 35 57;
+  --glass: 185 201 219;
+  --fg: 243 246 250;
+  --fg2: 185 201 219;
+  --line: 146 171 200;
+  --cta: 178 145 111;
+  --cta-fg: 11 22 37;
+  --marker: 178 145 111;
   color-scheme: dark;
 }
 
-/* Variante clara: extrapolación de las superficies invertidas del sistema */
+/* Variante clara de la misma paleta institucional. */
 :root.light {
-  --canvas: 247 247 245;
+  --canvas: 247 249 252;
   --surface: 255 255 255;
-  --glass: 10 10 10;
-  --fg: 22 22 22;
-  --fg2: 82 82 82;
-  --line: 10 10 10;
-  --cta: 22 22 22;
+  --glass: 35 88 142;
+  --fg: 20 46 77;
+  --fg2: 70 93 119;
+  --line: 35 88 142;
+  --cta: 35 88 142;
   --cta-fg: 255 255 255;
-  --marker: 22 22 22;
+  --marker: 35 88 142;
   color-scheme: light;
+}
+
+.cpt-hero {
+  background: linear-gradient(115deg, #112e50 0%, rgb(var(--pucv-blue)) 62%, rgb(var(--pucv-red)) 100%);
+  box-shadow: inset 0 3px 0 rgb(var(--pucv-gold));
+}
+
+#temas,
+#colegios {
+  scroll-margin-top: 14rem;
+}
+
+@media (min-width: 640px) {
+  #temas,
+  #colegios {
+    scroll-margin-top: 2rem;
+  }
 }
 
 html {
@@ -79,7 +99,7 @@ body {
 }
 
 ::selection {
-  background: rgb(107 98 242 / 0.45);
+  background: rgb(var(--pucv-gold) / 0.45);
 }
 
 /* ---------- Leaflet adaptado al sistema (sin sombras, hairlines, píldoras) ---------- */
@@ -114,7 +134,7 @@ body {
   color: rgb(var(--fg)) !important;
 }
 
-/* Marcadores propios: punto + brillo violeta (Radial Spotlight) al activarse */
+/* Marcadores con el acento dorado institucional al activarse. */
 .cpt-marker {
   background: transparent;
   border: none;
@@ -127,7 +147,7 @@ body {
   border-radius: 9999px;
   opacity: 0;
   transition: opacity .25s;
-  background: radial-gradient(circle, rgba(107, 98, 242, .8) 0%, rgba(107, 98, 242, 0) 68%);
+  background: radial-gradient(circle, rgb(var(--pucv-gold) / .8) 0%, rgb(var(--pucv-gold) / 0) 68%);
 }
 
 .cpt-marker .dot {
@@ -180,15 +200,6 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* El logo de la escuela es azul/rojo sobre transparente: en oscuro se invierte a blanco */
-.brand-logo-invert {
-  filter: brightness(0) invert(1);
-}
-
-:root.light .brand-logo-invert {
-  filter: none;
 }
 
 /* ---------- Tira de fotos del colegio (se desplaza hacia la izquierda) ---------- */

@@ -12,6 +12,14 @@ export default defineConfig({
     proxy: { '/api': 'http://127.0.0.1:3001' },
     fs: { deny: ['.env', '.env.*', '*.{crt,pem,key}', '**/.git/**', '**/server/**', '**/secrets/**', '**/*.sqlite*'] },
   },
+  build: {
+    rolldownOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        acceso: fileURLToPath(new URL("./acceso.html", import.meta.url)),
+      },
+    },
+  },
   preview: {
     proxy: { '/api': 'http://127.0.0.1:3001' },
   },

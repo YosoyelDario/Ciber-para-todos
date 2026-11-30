@@ -15,5 +15,5 @@ const app = createApp({ config, store, drive: createDrive(config, process.env),
   verifyIdentity: async credential => (await identity.verifyIdToken({ idToken: credential, audience: process.env.GOOGLE_CLIENT_ID })).getPayload() });
 if (process.env.NODE_ENV === 'production') app.use(express.static(resolve(projectRoot, 'dist')));
 const port = Number(process.env.PORT || 3001);
-const server = app.listen(port, '127.0.0.1', () => console.log(`Backend CiberParaTodos: http://127.0.0.1:${port}`));
+const server = app.listen(port, '127.0.0.1', () => console.log(`Backend CiberEduca: http://127.0.0.1:${port}`));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close(() => { store.close(); process.exit(0); }));
