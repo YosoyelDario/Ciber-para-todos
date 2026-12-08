@@ -3,7 +3,7 @@ dist
 .env
 .env.local
 .DS_Store
-server/config.local.json
+server/config/drive.local.json
 server/data/
 secrets/
 *.tsbuildinfo
